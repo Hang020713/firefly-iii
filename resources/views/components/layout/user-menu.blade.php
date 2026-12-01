@@ -25,6 +25,10 @@
             <em class="bi bi-journals me-2"></em> {{ __('firefly.administrations_index_menu') }}
         </a>
         <div class="dropdown-divider"></div>
+        <a href="{{ route('expense-shares.index') }}" class="dropdown-item">
+            <em class="bi bi-people me-2"></em> {{ __('expense_shares.menu') }}
+        </a>
+        <div class="dropdown-divider"></div>
         <a href="{{ route('settings.index') }}" class="dropdown-item">
             <em class="bi bi-cpu me-2"></em> {{ __('firefly.system_settings') }}
         </a>

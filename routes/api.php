@@ -876,3 +876,24 @@ Route::group(
         );
     }
 );
+
+// Directional expense-sharing grants. These endpoints are the only place a user
+// can write a withdrawal into another administration, and only after that
+// administration's owner has accepted an invitation for one asset account.
+Route::group(
+    [
+        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\ExpenseShare',
+        'prefix'    => 'v1/expense-shares',
+        'as'        => 'api.v1.expense-shares.',
+    ],
+    static function (): void {
+        Route::get('invitations', ['uses' => 'InvitationController@index', 'as' => 'invitations.index']);
+        Route::post('invitations', ['uses' => 'InvitationController@store', 'as' => 'invitations.store']);
+        Route::post('invitations/{invitation}/accept', ['uses' => 'InvitationController@accept', 'as' => 'invitations.accept']);
+        Route::delete('invitations/{invitation}', ['uses' => 'InvitationController@destroy', 'as' => 'invitations.destroy']);
+        Route::get('grants', ['uses' => 'GrantController@index', 'as' => 'grants.index']);
+        Route::delete('grants/{grant}', ['uses' => 'GrantController@destroy', 'as' => 'grants.destroy']);
+        Route::get('accounts', ['uses' => 'StoreController@accounts', 'as' => 'accounts']);
+        Route::post('', ['uses' => 'StoreController@store', 'as' => 'store']);
+    }
+);

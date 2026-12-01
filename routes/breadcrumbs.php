@@ -686,6 +686,15 @@ Breadcrumbs::for(
     }
 );
 
+// EXPENSE SHARES
+Breadcrumbs::for(
+    'expense-shares.index',
+    static function (Generator $breadcrumbs): void {
+        $breadcrumbs->parent('home');
+        $breadcrumbs->push(trans('expense_shares.menu'), route('expense-shares.index'));
+    }
+);
+
 // PREFERENCES
 Breadcrumbs::for(
     'preferences.index',

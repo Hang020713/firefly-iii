@@ -23,6 +23,10 @@ declare(strict_types=1);
 
 namespace FireflyIII\Providers;
 
+use FireflyIII\Services\ExpenseShare\StoreRuleRunner;
+use FireflyIII\Services\ExpenseShare\StoreRuleRunnerInterface;
+use FireflyIII\Services\ExpenseShare\TransactionGroupCreator;
+use FireflyIII\Services\ExpenseShare\TransactionGroupCreatorInterface;
 use FireflyIII\Support\Authentication\RemoteUserGuard;
 use FireflyIII\Support\Authentication\RemoteUserProvider;
 use Illuminate\Contracts\Foundation\Application;
@@ -83,6 +87,8 @@ final class AppServiceProvider extends ServiceProvider
     #[Override]
     public function register(): void
     {
+        $this->app->bind(TransactionGroupCreatorInterface::class, TransactionGroupCreator::class);
+        $this->app->bind(StoreRuleRunnerInterface::class, StoreRuleRunner::class);
         // Passport::ignoreRoutes();
         //        Passport::ignoreMigrations();
         //        Sanctum::ignoreMigrations();

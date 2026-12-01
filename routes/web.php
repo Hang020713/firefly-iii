@@ -878,6 +878,18 @@ Route::group(
     }
 );
 
+Route::group(
+    ['middleware' => 'user-full-auth', 'prefix' => 'expense-shares', 'as' => 'expense-shares.'],
+    static function (): void {
+        Route::get('', ['uses' => 'FireflyIII\Http\Controllers\ExpenseShareController@index', 'as' => 'index']);
+        Route::post('invitations', ['uses' => 'FireflyIII\Http\Controllers\ExpenseShareController@storeInvitation', 'as' => 'invitations.store']);
+        Route::post('invitations/accept', ['uses' => 'FireflyIII\Http\Controllers\ExpenseShareController@accept', 'as' => 'invitations.accept']);
+        Route::delete('invitations/{invitation}', ['uses' => 'FireflyIII\Http\Controllers\ExpenseShareController@revokeInvitation', 'as' => 'invitations.revoke']);
+        Route::delete('grants/{grant}', ['uses' => 'FireflyIII\Http\Controllers\ExpenseShareController@revokeGrant', 'as' => 'grants.revoke']);
+        Route::post('', ['uses' => 'FireflyIII\Http\Controllers\ExpenseShareController@store', 'as' => 'store']);
+    }
+);
+
 // MFA controller
 Route::group(
     ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'mfa', 'as' => 'profile.mfa.'],
